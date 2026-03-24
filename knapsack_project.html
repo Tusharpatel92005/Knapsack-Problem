@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0/1 Knapsack Problem - DAA Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #667eea;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        /* Card Styles */
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Pseudocode Styles */
+        .pseudocode {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            margin: 1rem 0;
+        }
+
+        .pseudocode .keyword {
+            color: #fc8181;
+        }
+
+        .pseudocode .comment {
+            color: #90cdf4;
+        }
+
+        /* Input Section */
+        .input-group {
+            margin: 1.5rem 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Table Input Styles */
+        .table-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .table-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        #inputTable {
+            margin: 1rem 0;
+        }
+
+        #inputTable tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        #inputTable td {
+            padding: 0.8rem;
+        }
+
+        /* Explanation Container */
+        .explanation-box {
+            background: linear-gradient(135deg, #e0f7fa 0%, #e1f5fe 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 5px solid #00acc1;
+        }
+
+        .explanation-box h4 {
+            color: #00838f;
+            margin-bottom: 0.8rem;
+        }
+
+        .explanation-step {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            border-left: 3px solid #26c6da;
+            transition: transform 0.3s ease;
+        }
+
+        .explanation-step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .explanation-step strong {
+            color: #667eea;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            display: inline-block;
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0.5rem 1rem 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Table Styles */
+        .dp-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        td {
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .highlight {
+            background: #ffd93d !important;
+            font-weight: bold;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 217, 61, 0.5);
+        }
+
+        .selected-item {
+            background: #90ee90 !important;
+            font-weight: bold;
+        }
+
+        /* Result Section */
+        .result {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .result h3 {
+            margin-top: 0;
+        }
+
+        /* Complexity Cards */
+        .complexity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .complexity-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .complexity-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .complexity-card h3 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        .complexity-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav ul li a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-info {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffc107;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#theory">Theory</a></li>
+            <li><a href="#algorithm">Algorithm</a></li>
+            <li><a href="#simulation">Simulation</a></li>
+            <li><a href="#complexity">Complexity</a></li>
+            <li><a href="#about">About Project</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home">
+            <!-- Logo -->
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 50%; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Knapsack icon -->
+                        <path d="M30 25 L70 25 L75 35 L75 85 C75 90 70 95 65 95 L35 95 C30 95 25 90 25 85 L25 35 Z" fill="#fff" stroke="#fff" stroke-width="2"/>
+                        <rect x="40" y="15" width="20" height="15" rx="2" fill="#ffd93d"/>
+                        <circle cx="45" cy="50" r="8" fill="#667eea"/>
+                        <circle cx="55" cy="65" r="6" fill="#764ba2"/>
+                        <circle cx="50" cy="75" r="7" fill="#90ee90"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1>0/1 Knapsack Problem</h1>
+            <p style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+                Design and Analysis of Algorithms Project
+            </p>
+            
+            <div class="card">
+                <h3>Introduction</h3>
+                <p>
+                    The 0/1 Knapsack Problem is a classic optimization problem where we select items to maximize 
+                    value while staying within a weight limit. Each item can either be included (1) or excluded (0).
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Why Dynamic Programming?</h3>
+                <p>
+                    This problem demonstrates how breaking down a complex problem into smaller subproblems leads 
+                    to an efficient solution, making it fundamental for understanding optimization algorithms.
+                </p>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section id="theory">
+            <h2>Theory</h2>
+            
+            <h3>Problem Definition</h3>
+            <p>
+                Given:
+            </p>
+            <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                <li>n items numbered from 1 to n</li>
+                <li>Each item i has a value v[i] and weight w[i]</li>
+                <li>A knapsack with capacity W</li>
+            </ul>
+            <p>
+                Objective: Select items to maximize total value without exceeding the weight capacity.
+            </p>
+
+            <div class="card">
+                <h3>Mathematical Formulation</h3>
+                <p>
+                    Maximize: Σ v[i] × x[i]<br>
+                    Subject to: Σ w[i] × x[i] ≤ W<br>
+                    Where x[i] ∈ {0, 1} for all i
+                </p>
+            </div>
+
+            <h3>Real-World Applications</h3>
+            
+            <div class="card">
+                <h4>1. Resource Allocation</h4>
+                <p>
+                    Companies need to allocate limited budgets across various projects. Each project has an expected 
+                    return (value) and required investment (weight). The knapsack algorithm helps determine which 
+                    projects to fund to maximize overall return.
+                </p>
+            </div>
+
+            <div class="card">
+                <h4>2. Cargo Loading</h4>
+                <p>
+                    Airlines and shipping companies face the challenge of loading cargo with maximum value while 
+                    respecting weight constraints. The 0/1 Knapsack Problem helps optimize cargo selection.
+                </p>
+            </div>
+
+            <div class="card">
+                <h4>3. Portfolio Optimization</h4>
+                <p>
+                    Investors with limited capital can use this algorithm to select investments that maximize returns 
+                    while staying within budget constraints.
+                </p>
+            </div>
+
+            <div class="card">
+                <h4>4. Memory Management</h4>
+                <p>
+                    In embedded systems with limited memory, deciding which programs or data to load into memory to 
+                    maximize system performance is analogous to the knapsack problem.
+                </p>
+            </div>
+        </section>
+
+        <!-- Algorithm Section -->
+        <section id="algorithm">
+            <h2>Algorithm</h2>
+            
+            <h3>Dynamic Programming Approach</h3>
+            <p>
+                The 0/1 Knapsack Problem can be solved efficiently using dynamic programming. We build a 2D table 
+                where dp[i][w] represents the maximum value that can be obtained with the first i items and a 
+                knapsack capacity of w.
+            </p>
+
+            <div class="card">
+                <h3>Recurrence Relation</h3>
+                <p style="font-family: 'Courier New', monospace; background: white; padding: 1rem; border-radius: 5px;">
+                    dp[i][w] = max(dp[i-1][w], value[i] + dp[i-1][w - weight[i]])
+                </p>
+                <p style="margin-top: 1rem;">
+                    <strong>Where:</strong><br>
+                    - dp[i-1][w]: Maximum value without including item i<br>
+                    - value[i] + dp[i-1][w - weight[i]]: Maximum value including item i
+                </p>
+            </div>
+
+            <h3>Pseudocode</h3>
+            <div class="pseudocode">
+<span class="keyword">FUNCTION</span> knapsack(weights[], values[], n, capacity):
+    <span class="comment">// Create DP table with (n+1) rows and (capacity+1) columns</span>
+    <span class="keyword">CREATE</span> dp[n+1][capacity+1]
+    
+    <span class="comment">// Initialize first row and column to 0</span>
+    <span class="keyword">FOR</span> i = 0 <span class="keyword">TO</span> n:
+        dp[i][0] = 0
+    
+    <span class="keyword">FOR</span> w = 0 <span class="keyword">TO</span> capacity:
+        dp[0][w] = 0
+    
+    <span class="comment">// Fill the DP table</span>
+    <span class="keyword">FOR</span> i = 1 <span class="keyword">TO</span> n:
+        <span class="keyword">FOR</span> w = 1 <span class="keyword">TO</span> capacity:
+            <span class="comment">// If current item's weight exceeds capacity</span>
+            <span class="keyword">IF</span> weights[i-1] > w:
+                dp[i][w] = dp[i-1][w]
+            <span class="keyword">ELSE</span>:
+                <span class="comment">// Take maximum of including or excluding item</span>
+                dp[i][w] = <span class="keyword">MAX</span>(dp[i-1][w], 
+                              values[i-1] + dp[i-1][w - weights[i-1]])
+    
+    <span class="comment">// Backtrack to find selected items</span>
+    selectedItems = []
+    w = capacity
+    <span class="keyword">FOR</span> i = n <span class="keyword">DOWN TO</span> 1:
+        <span class="keyword">IF</span> dp[i][w] != dp[i-1][w]:
+            selectedItems.<span class="keyword">ADD</span>(i)
+            w = w - weights[i-1]
+    
+    <span class="keyword">RETURN</span> dp[n][capacity], selectedItems
+            </div>
+
+            <div class="card">
+                <h3>Algorithm Steps</h3>
+                <ol style="margin-left: 2rem; line-height: 2;">
+                    <li>Create a DP table of size (n+1) × (capacity+1)</li>
+                    <li>Initialize the first row and column to 0 (base case)</li>
+                    <li>For each item i and capacity w:
+                        <ul style="margin-left: 2rem;">
+                            <li>If item weight > capacity: copy value from previous row</li>
+                            <li>Otherwise: choose maximum between including and excluding the item</li>
+                        </ul>
+                    </li>
+                    <li>The bottom-right cell contains the maximum achievable value</li>
+                    <li>Backtrack through the table to find which items were selected</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Simulation Section -->
+        <section id="simulation">
+            <h2>Interactive Simulation</h2>
+            
+            <div class="input-group">
+                <label>Number of Items:</label>
+                <input type="number" id="numItems" min="1" max="10" value="4" placeholder="Enter number of items (1-10)" onchange="generateInputTable()">
+            </div>
+
+            <div class="input-group">
+                <label>Knapsack Capacity:</label>
+                <input type="number" id="capacity" min="1" value="5" placeholder="Enter capacity">
+            </div>
+
+            <div id="inputTableContainer" style="margin: 2rem 0;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Enter Item Details:</h3>
+                <div style="overflow-x: auto;">
+                    <table id="inputTable">
+                        <thead>
+                            <tr>
+                                <th>Item Number</th>
+                                <th>Weight</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inputTableBody">
+                            <tr>
+                                <td>Item 1</td>
+                                <td><input type="number" class="table-input weight-input" min="1" value="2" placeholder="Weight"></td>
+                                <td><input type="number" class="table-input value-input" min="1" value="3" placeholder="Value"></td>
+                            </tr>
+                            <tr>
+                                <td>Item 2</td>
+                                <td><input type="number" class="table-input weight-input" min="1" value="3" placeholder="Weight"></td>
+                                <td><input type="number" class="table-input value-input" min="1" value="4" placeholder="Value"></td>
+                            </tr>
+                            <tr>
+                                <td>Item 3</td>
+                                <td><input type="number" class="table-input weight-input" min="1" value="4" placeholder="Weight"></td>
+                                <td><input type="number" class="table-input value-input" min="1" value="5" placeholder="Value"></td>
+                            </tr>
+                            <tr>
+                                <td>Item 4</td>
+                                <td><input type="number" class="table-input weight-input" min="1" value="5" placeholder="Weight"></td>
+                                <td><input type="number" class="table-input value-input" min="1" value="6" placeholder="Value"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button class="btn" onclick="startSimulation()">Start Simulation</button>
+            <button class="btn" onclick="explainStepByStep()" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">Explain Step by Step</button>
+            <button class="btn" onclick="resetSimulation()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Reset</button>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <div id="stepInfo" class="step-info" style="display: none;"></div>
+
+            <div id="explanationContainer" style="display: none; margin: 2rem 0;"></div>
+
+            <div id="tableContainer" class="dp-table"></div>
+
+            <div id="result" class="result" style="display: none;">
+                <h3>Results</h3>
+                <p><strong>Maximum Value:</strong> <span id="maxValue"></span></p>
+                <p><strong>Selected Items:</strong> <span id="selectedItems"></span></p>
+                <p><strong>Total Weight:</strong> <span id="totalWeight"></span></p>
+            </div>
+        </section>
+
+        <!-- Complexity Section -->
+        <section id="complexity">
+            <h2>Complexity Analysis</h2>
+            
+            <div class="complexity-grid">
+                <div class="complexity-card">
+                    <h3>Time Complexity</h3>
+                    <div class="complexity-value">O(n × W)</div>
+                    <p>
+                        Where n is the number of items and W is the knapsack capacity. We fill a table with 
+                        (n+1) × (W+1) cells, and each cell takes constant time to compute.
+                    </p>
+                </div>
+
+                <div class="complexity-card">
+                    <h3>Space Complexity</h3>
+                    <div class="complexity-value">O(n × W)</div>
+                    <p>
+                        We use a 2D array of size (n+1) × (W+1) to store the intermediate results. This can be 
+                        optimized to O(W) using a 1D array if we don't need to backtrack.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Detailed Analysis</h3>
+                <h4>Time Complexity Breakdown:</h4>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li><strong>Table Initialization:</strong> O(n + W) for setting up base cases</li>
+                    <li><strong>Table Filling:</strong> O(n × W) as we process each cell once</li>
+                    <li><strong>Backtracking:</strong> O(n) to find selected items</li>
+                    <li><strong>Overall:</strong> O(n × W) dominates</li>
+                </ul>
+
+                <h4 style="margin-top: 1.5rem;">Space Complexity Breakdown:</h4>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li><strong>DP Table:</strong> O(n × W) for storing all subproblem solutions</li>
+                    <li><strong>Input Arrays:</strong> O(n) for weights and values</li>
+                    <li><strong>Auxiliary Space:</strong> O(n) for storing selected items</li>
+                    <li><strong>Overall:</strong> O(n × W) dominates</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Comparison with Other Approaches</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brute Force</td>
+                            <td>O(2<sup>n</sup>)</td>
+                            <td>O(n)</td>
+                        </tr>
+                        <tr>
+                            <td>Dynamic Programming</td>
+                            <td>O(n × W)</td>
+                            <td>O(n × W)</td>
+                        </tr>
+                        <tr>
+                            <td>DP (Space Optimized)</td>
+                            <td>O(n × W)</td>
+                            <td>O(W)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About This Project</h2>
+            
+            <div class="card">
+                <h3>Project Overview</h3>
+                <p>
+                    This project is part of the Design and Analysis of Algorithms (DAA) course curriculum. 
+                    It demonstrates the practical application of dynamic programming techniques to solve the 
+                    classic 0/1 Knapsack Problem.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Learning Objectives</h3>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li>Understand the concept of dynamic programming</li>
+                    <li>Learn to identify overlapping subproblems and optimal substructure</li>
+                    <li>Implement efficient algorithms for optimization problems</li>
+                    <li>Analyze time and space complexity of algorithms</li>
+                    <li>Apply theoretical concepts to real-world scenarios</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Technologies Used</h3>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li><strong>HTML5:</strong> Structure and content</li>
+                    <li><strong>CSS3:</strong> Styling, animations, and responsive design</li>
+                    <li><strong>JavaScript:</strong> Algorithm implementation and interactive simulation</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Course Information</h3>
+                <p>
+                    <strong>Subject:</strong> Design and Analysis of Algorithms (DAA)<br>
+                    <strong>Topic:</strong> Dynamic Programming - 0/1 Knapsack Problem<br>
+                    <strong>Project Type:</strong> Academic Web Application<br>
+                    <strong>Implementation:</strong> Single HTML File (No External Dependencies)
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Key Features</h3>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li>Comprehensive theoretical explanation</li>
+                    <li>Step-by-step algorithm visualization</li>
+                    <li>Interactive simulation with custom inputs</li>
+                    <li>Visual representation of DP table construction</li>
+                    <li>Detailed complexity analysis</li>
+                    <li>Responsive and professional UI design</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Design and Analysis of Algorithms Project</p>
+        <p>0/1 Knapsack Problem - Dynamic Programming Approach</p>
+    </footer>
+
+    <script>
+        // Global variables
+        let dpTable = [];
+        let weights = [];
+        let values = [];
+        let capacity = 0;
+        let n = 0;
+        let allSteps = [];
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Generate input table based on number of items
+        function generateInputTable() {
+            const numItems = parseInt(document.getElementById('numItems').value);
+            if (numItems < 1 || numItems > 10) {
+                alert('Please enter a number between 1 and 10');
+                return;
+            }
+
+            const tbody = document.getElementById('inputTableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 1; i <= numItems; i++) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>Item ${i}</td>
+                    <td><input type="number" class="table-input weight-input" min="1" value="${i+1}" placeholder="Weight"></td>
+                    <td><input type="number" class="table-input value-input" min="1" value="${i+2}" placeholder="Value"></td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        // Parse input from table
+        function parseInput() {
+            const numItems = parseInt(document.getElementById('numItems').value);
+            const capacityInput = parseInt(document.getElementById('capacity').value);
+
+            // Get weights and values from table
+            const weightInputs = document.querySelectorAll('.weight-input');
+            const valueInputs = document.querySelectorAll('.value-input');
+
+            weights = [];
+            values = [];
+
+            weightInputs.forEach(input => {
+                const val = parseInt(input.value);
+                if (isNaN(val) || val <= 0) {
+                    alert('All weights must be positive numbers.');
+                    throw new Error('Invalid weight');
+                }
+                weights.push(val);
+            });
+
+            valueInputs.forEach(input => {
+                const val = parseInt(input.value);
+                if (isNaN(val) || val <= 0) {
+                    alert('All values must be positive numbers.');
+                    throw new Error('Invalid value');
+                }
+                values.push(val);
+            });
+
+            if (weights.length !== numItems || values.length !== numItems) {
+                alert(`Please fill in all ${numItems} items.`);
+                return false;
+            }
+
+            if (capacityInput <= 0 || isNaN(capacityInput)) {
+                alert('Capacity must be a positive number.');
+                return false;
+            }
+
+            n = numItems;
+            capacity = capacityInput;
+            return true;
+        }
+
+        // Initialize DP table
+        function initializeTable() {
+            dpTable = Array(n + 1).fill(null).map(() => Array(capacity + 1).fill(0));
+            allSteps = [];
+        }
+
+        // Create HTML table for visualization
+        function createTableHTML() {
+            let html = '<table><thead><tr><th>Item / Capacity</th>';
+            
+            // Header row with capacities
+            for (let w = 0; w <= capacity; w++) {
+                html += `<th>${w}</th>`;
+            }
+            html += '</tr></thead><tbody>';
+
+            // Data rows
+            for (let i = 0; i <= n; i++) {
+                html += '<tr>';
+                if (i === 0) {
+                    html += '<th>Base (0 items)</th>';
+                } else {
+                    html += `<th>Item ${i}<br>(W:${weights[i-1]}, V:${values[i-1]})</th>`;
+                }
+                
+                for (let w = 0; w <= capacity; w++) {
+                    html += `<td id="cell-${i}-${w}">${dpTable[i][w]}</td>`;
+                }
+                html += '</tr>';
+            }
+
+            html += '</tbody></table>';
+            return html;
+        }
+
+        // Delay function for animation
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Fill DP table with animation
+        async function fillTable() {
+            const stepInfo = document.getElementById('stepInfo');
+            stepInfo.style.display = 'block';
+
+            // Fill the table row by row
+            for (let i = 1; i <= n; i++) {
+                for (let w = 1; w <= capacity; w++) {
+                    // Highlight current cell
+                    const cell = document.getElementById(`cell-${i}-${w}`);
+                    cell.classList.add('highlight');
+
+                    let stepDescription = '';
+
+                    // Calculate value
+                    if (weights[i - 1] > w) {
+                        // Item cannot be included
+                        dpTable[i][w] = dpTable[i - 1][w];
+                        stepDescription = `<strong>Step:</strong> Item ${i}, Capacity ${w}<br>
+                            Weight ${weights[i-1]} > ${w}, so we cannot include this item.<br>
+                            dp[${i}][${w}] = dp[${i-1}][${w}] = ${dpTable[i][w]}`;
+                        
+                        allSteps.push({
+                            item: i,
+                            capacity: w,
+                            weight: weights[i-1],
+                            value: values[i-1],
+                            canInclude: false,
+                            result: dpTable[i][w],
+                            exclude: dpTable[i-1][w]
+                        });
+                    } else {
+                        // Choose max of including or excluding
+                        const exclude = dpTable[i - 1][w];
+                        const include = values[i - 1] + dpTable[i - 1][w - weights[i - 1]];
+                        dpTable[i][w] = Math.max(exclude, include);
+                        
+                        stepDescription = `<strong>Step:</strong> Item ${i}, Capacity ${w}<br>
+                            Exclude: dp[${i-1}][${w}] = ${exclude}<br>
+                            Include: value[${i}] + dp[${i-1}][${w - weights[i-1]}] = ${values[i-1]} + ${dpTable[i - 1][w - weights[i - 1]]} = ${include}<br>
+                            dp[${i}][${w}] = max(${exclude}, ${include}) = ${dpTable[i][w]}`;
+
+                        allSteps.push({
+                            item: i,
+                            capacity: w,
+                            weight: weights[i-1],
+                            value: values[i-1],
+                            canInclude: true,
+                            exclude: exclude,
+                            include: include,
+                            result: dpTable[i][w]
+                        });
+                    }
+
+                    stepInfo.innerHTML = stepDescription;
+
+                    // Update cell value
+                    cell.textContent = dpTable[i][w];
+
+                    await delay(300);
+                    cell.classList.remove('highlight');
+                }
+            }
+        }
+
+        // Backtrack to find selected items
+        async function backtrackItems() {
+            const selectedItems = [];
+            let w = capacity;
+            const stepInfo = document.getElementById('stepInfo');
+
+            stepInfo.innerHTML = '<strong>Backtracking to find selected items...</strong>';
+
+            for (let i = n; i > 0; i--) {
+                if (dpTable[i][w] !== dpTable[i - 1][w]) {
+                    selectedItems.push(i);
+                    
+                    // Highlight the path
+                    const cell = document.getElementById(`cell-${i}-${w}`);
+                    cell.classList.add('selected-item');
+
+                    stepInfo.innerHTML = `<strong>Backtrack:</strong> Item ${i} is selected!<br>
+                        Value added: ${values[i-1]}, Weight: ${weights[i-1]}<br>
+                        Remaining capacity: ${w} - ${weights[i-1]} = ${w - weights[i-1]}`;
+
+                    w -= weights[i - 1];
+                    await delay(500);
+                }
+            }
+
+            return selectedItems.reverse();
+        }
+
+        // Display final results
+        function displayResults(selectedItems) {
+            const resultDiv = document.getElementById('result');
+            const maxValue = dpTable[n][capacity];
+            const totalWeight = selectedItems.reduce((sum, item) => sum + weights[item - 1], 0);
+
+            document.getElementById('maxValue').textContent = maxValue;
+            document.getElementById('selectedItems').textContent = selectedItems.map(item => 
+                `Item ${item} (Weight: ${weights[item-1]}, Value: ${values[item-1]})`
+            ).join(', ');
+            document.getElementById('totalWeight').textContent = totalWeight;
+
+            resultDiv.style.display = 'block';
+        }
+
+        // Main simulation function
+        async function startSimulation() {
+            // Parse and validate input
+            try {
+                if (!parseInput()) return;
+            } catch (error) {
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('stepInfo').style.display = 'none';
+            document.getElementById('explanationContainer').style.display = 'none';
+
+            // Initialize table
+            initializeTable();
+
+            // Create and display table
+            await delay(500);
+            document.getElementById('tableContainer').innerHTML = createTableHTML();
+            document.getElementById('loading').style.display = 'none';
+
+            // Fill table with animation
+            await fillTable();
+
+            // Backtrack to find items
+            const selectedItems = await backtrackItems();
+
+            // Display results
+            displayResults(selectedItems);
+        }
+
+        // Step-by-step explanation function
+        function explainStepByStep() {
+            if (allSteps.length === 0) {
+                alert('Please run the simulation first!');
+                return;
+            }
+            const container = document.getElementById('explanationContainer');
+            let html = '<div class="explanation-box">';
+            html += '<h3 style="color: #00838f; margin-bottom: 1.5rem;">Complete Step-by-Step Explanation</h3>';
+
+            html += '<div class="explanation-step">';
+            html += '<h4>Step 0: Initialization</h4>';
+            html += '<p>We create a DP table with ' + (n+1) + ' rows (for 0 to ' + n + ' items) and ' + (capacity+1) + ' columns (for capacities 0 to ' + capacity + ').</p>';
+            html += '<p>Base case: When we have 0 items or capacity is 0, maximum value = 0</p>';
+            html += '<div class="formula">dp[0][w] = 0 for all w, and dp[i][0] = 0 for all i</div>';
+            html += '</div>';
+            allSteps.forEach((step, index) => {
+                html += '<div class="explanation-step">';
+                html += `<h4>Step ${index + 1}: Item ${step.item}, Capacity ${step.capacity}</h4>`;
+                html += `<p><strong>Current Item:</strong> Weight = ${step.weight}, Value = ${step.value}</p>`;
+                if (!step.canInclude) {
+                    html += `<p><strong>Decision:</strong> Item weight (${step.weight}) > available capacity (${step.capacity})</p>`;
+                    html += `<p><strong>Action:</strong> Cannot include this item, copy value from previous row</p>`;
+                    html += `<div class="formula">dp[${step.item}][${step.capacity}] = dp[${step.item-1}][${step.capacity}] = ${step.result}</div>`;
+                } else {
+                    html += `<p><strong>Decision:</strong> Item weight (${step.weight}) ≤ available capacity (${step.capacity})</p>`;
+                    html += `<p><strong>Two choices:</strong></p>`;
+                    html += `<p>1. <strong>Exclude item:</strong> Value = ${step.exclude}</p>`;
+                    html += `<div class="formula">dp[${step.item-1}][${step.capacity}] = ${step.exclude}</div>`;
+                    html += `<p>2. <strong>Include item:</strong> Value = ${step.value} + dp[${step.item-1}][${step.capacity - step.weight}] = ${step.value} + ${step.include - step.value} = ${step.include}</p>`;
+                    html += `<div class="formula">value[${step.item}] + dp[${step.item-1}][${step.capacity - step.weight}] = ${step.include}</div>`;
+                    html += `<p><strong>Choose Maximum:</strong> max(${step.exclude}, ${step.include}) = ${step.result}</p>`;
+                    html += `<div class="formula">dp[${step.item}][${step.capacity}] = ${step.result}</div>`;
+                }
+
+                html += '</div>';
+            });
+            html += '<div class="explanation-step">';
+            html += '<h4>Final Step: Result</h4>';
+            html += `<p>The maximum value achievable is stored in <strong>dp[${n}][${capacity}] = ${dpTable[n][capacity]}</strong></p>`;
+            html += '<p>To find which items were selected, we backtrack through the table from dp[n][capacity] to dp[0][0].</p>';
+            html += '<p><strong>Backtracking Rule:</strong> If dp[i][w] ≠ dp[i-1][w], then item i was included.</p>';
+            html += '</div>';
+            html += '</div>';
+            container.innerHTML = html;
+            container.style.display = 'block';
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function resetSimulation() {
+            document.getElementById('tableContainer').innerHTML = '';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('stepInfo').style.display = 'none';
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('explanationContainer').style.display = 'none';
+            dpTable = [];
+            allSteps = [];
+        }
+        window.addEventListener('load', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            generateInputTable();
+        });
+    </script>
+</body>
+</html>
